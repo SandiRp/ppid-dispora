@@ -135,6 +135,15 @@
             cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="black" stroke="white" stroke-width="1.5"><polygon points="0 0, 0 19, 5 15, 9 24, 13 22, 9 13, 16 13"/></svg>'), auto !important;
         }
 
+        /* Efek Sorot Teks Saat Dibacakan oleh Kursor Suara (Hover TTS) */
+        .tts-hover-active {
+            outline: 2px dashed #0d9488 !important;
+            outline-offset: 3px !important;
+            background-color: rgba(20, 184, 166, 0.15) !important;
+            border-radius: 6px !important;
+            transition: all 0.2s ease !important;
+        }
+
         /* Hentikan Animasi */
         html.stop-animations *,
         html.stop-animations *::before,
@@ -527,70 +536,88 @@
         @yield('content')
     </main>
 
-    <footer class="bg-white border-t border-gray-200 mt-auto">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-gray-100">
+    <footer class="relative bg-gradient-to-br from-slate-950 via-teal-950 to-slate-900 text-gray-300 border-t border-teal-800/40 mt-auto overflow-hidden">
+        <!-- Dekorasi Gradasi Cahaya Ambient -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-tosca-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-10 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800/80">
                 <!-- Kolom 1: Identitas & Alamat -->
-                <div class="space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 bg-tosca-500 rounded-lg flex items-center justify-center text-white font-bold text-sm shrink-0">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/10 p-1.5 rounded-xl flex items-center justify-center shrink-0 border border-white/20 backdrop-blur-sm shadow-md">
                             <img src="{{ asset('assets/images/logo.jpeg') }}" alt="Logo PPID Dispora"
-                                class="w-9 h-9 object-contain rounded-xl drop-shadow-md">
+                                class="w-full h-full object-contain rounded-lg">
                         </div>
                         <div>
-                            <div class="text-sm font-extrabold text-gray-900 leading-tight">PPID DISPORA JATIM</div>
-                            <div class="text-[11px] text-tosca-700 font-semibold">Provinsi Jawa Timur</div>
+                            <div class="text-sm font-black text-white tracking-wide">PPID DISPORA JATIM</div>
+                            <div class="text-[11px] text-tosca-400 font-semibold">Provinsi Jawa Timur</div>
                         </div>
                     </div>
-                    <p class="text-xs text-gray-500 leading-relaxed">
+                    <p class="text-xs text-gray-400 leading-relaxed">
                         Jl. Kayoon No. 56, Embong Kaliasin, Kec. Genteng, Kota Surabaya, Jawa Timur 60271
                     </p>
-                    <p class="text-xs text-gray-500">
-                        <strong class="text-gray-700">Jam Layanan:</strong> Sen–Kam 08.00–15.30 | Jum 08.00–14.30 WIB
-                    </p>
+                    <div class="p-3 bg-white/5 border border-white/10 rounded-xl text-xs text-gray-300 space-y-1">
+                        <div class="font-bold text-tosca-300 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Jam Layanan Informasi:
+                        </div>
+                        <div class="text-[11px] text-gray-400">Senin – Kamis: 08.00 – 15.30 WIB</div>
+                        <div class="text-[11px] text-gray-400">Jumat: 08.00 – 14.30 WIB</div>
+                    </div>
                 </div>
 
                 <!-- Kolom 2: Layanan & Standar PPID -->
-                <div class="space-y-2.5">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-900">Layanan & Standar</h4>
-                    <ul class="space-y-1.5 text-xs text-gray-600">
-                        <li><a href="{{ route('permohonan.create') }}" class="hover:text-tosca-600 transition-colors">Ajukan Permohonan Informasi</a></li>
-                        <li><a href="{{ route('permohonan.lacak') }}" class="hover:text-tosca-600 transition-colors">Lacak Status (Verifikasi NIK)</a></li>
-                        <li><a href="{{ route('keberatan.create') }}" class="hover:text-tosca-600 transition-colors">Pengajuan Keberatan</a></li>
-                        <li><a href="{{ route('survei.create') }}" class="hover:text-tosca-600 transition-colors">Survei Kepuasan (IKM)</a></li>
-                        <li><a href="{{ route('standar.prosedur') }}" class="hover:text-tosca-600 transition-colors">Prosedur, Waktu & Biaya (Gratis)</a></li>
+                <div class="space-y-3">
+                    <h4 class="text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-tosca-400"></span>
+                        Layanan & Standar
+                    </h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="{{ route('permohonan.create') }}" class="text-gray-300 hover:text-tosca-300 hover:translate-x-1 inline-block transition-all">&rarr; Ajukan Permohonan Informasi</a></li>
+                        <li><a href="{{ route('permohonan.lacak') }}" class="text-gray-300 hover:text-tosca-300 hover:translate-x-1 inline-block transition-all">&rarr; Lacak Status (Verifikasi NIK)</a></li>
+                        <li><a href="{{ route('keberatan.create') }}" class="text-gray-300 hover:text-tosca-300 hover:translate-x-1 inline-block transition-all">&rarr; Pengajuan Keberatan</a></li>
+                        <li><a href="{{ route('survei.create') }}" class="text-gray-300 hover:text-tosca-300 hover:translate-x-1 inline-block transition-all">&rarr; Survei Kepuasan (IKM)</a></li>
+                        <li><a href="{{ route('standar.prosedur') }}" class="text-gray-300 hover:text-tosca-300 hover:translate-x-1 inline-block transition-all">&rarr; Prosedur, Waktu & Biaya (Gratis)</a></li>
                     </ul>
                 </div>
 
                 <!-- Kolom 3: Keterbukaan Informasi -->
-                <div class="space-y-2.5">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-900">Keterbukaan Informasi</h4>
-                    <ul class="space-y-1.5 text-xs text-gray-600">
-                        <li><a href="{{ route('informasi.dip') }}" class="font-semibold text-tosca-700 hover:text-tosca-800 transition-colors">DIP Terpadu (Semua Informasi)</a></li>
-                        <li><a href="{{ route('informasi.berkala') }}" class="hover:text-tosca-600 transition-colors">Informasi Berkala</a></li>
-                        <li><a href="{{ route('informasi.serta-merta') }}" class="hover:text-tosca-600 transition-colors">Informasi Serta-Merta</a></li>
-                        <li><a href="{{ route('informasi.setiap-saat') }}" class="hover:text-tosca-600 transition-colors">Informasi Setiap Saat</a></li>
-                        <li><a href="{{ route('laporan.statistik') }}" class="hover:text-tosca-600 transition-colors">Statistik Pelayanan & IKM</a></li>
+                <div class="space-y-3">
+                    <h4 class="text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-tosca-400"></span>
+                        Keterbukaan Informasi
+                    </h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="{{ route('informasi.dip') }}" class="text-tosca-300 font-bold hover:text-tosca-200 hover:translate-x-1 inline-block transition-all">📋 DIP Terpadu (Semua Data)</a></li>
+                        <li><a href="{{ route('informasi.berkala') }}" class="text-gray-300 hover:text-tosca-300 hover:translate-x-1 inline-block transition-all">&rarr; Informasi Berkala</a></li>
+                        <li><a href="{{ route('informasi.serta-merta') }}" class="text-gray-300 hover:text-tosca-300 hover:translate-x-1 inline-block transition-all">&rarr; Informasi Serta-Merta</a></li>
+                        <li><a href="{{ route('informasi.setiap-saat') }}" class="text-gray-300 hover:text-tosca-300 hover:translate-x-1 inline-block transition-all">&rarr; Informasi Setiap Saat</a></li>
+                        <li><a href="{{ route('laporan.statistik') }}" class="text-gray-300 hover:text-tosca-300 hover:translate-x-1 inline-block transition-all">📊 Statistik Pelayanan & IKM</a></li>
                     </ul>
                 </div>
 
                 <!-- Kolom 4: Pengaduan & Jejaring -->
-                <div class="space-y-2.5">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-900">Pengaduan & Jejaring</h4>
-                    <ul class="space-y-1.5 text-xs text-gray-600">
-                        <li><a href="https://www.lapor.go.id/" target="_blank" rel="noopener" class="hover:text-red-600 font-semibold transition-colors">SP4N-LAPOR! Nasional &nearr;</a></li>
-                        <li><a href="https://komisiinformasi.jatimprov.go.id/" target="_blank" rel="noopener" class="hover:text-tosca-600 transition-colors">Komisi Informasi Prov. Jatim &nearr;</a></li>
-                        <li><a href="https://ppid.jatimprov.go.id/" target="_blank" rel="noopener" class="hover:text-tosca-600 transition-colors">PPID Utama Pemprov Jatim &nearr;</a></li>
-                        <li><a href="{{ route('standar.faq') }}" class="hover:text-tosca-600 transition-colors">FAQ & Kebijakan Privasi</a></li>
-                        <li><a href="{{ route('standar.kontak') }}" class="hover:text-tosca-600 transition-colors">Kontak & Peta Lokasi</a></li>
-                        <li><a href="{{ route('sitemap') }}" class="hover:text-tosca-600 transition-colors">Peta Situs (Sitemap XML)</a></li>
+                <div class="space-y-3">
+                    <h4 class="text-xs font-black uppercase tracking-wider text-white flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-tosca-400"></span>
+                        Pengaduan & Jejaring
+                    </h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="https://www.lapor.go.id/" target="_blank" rel="noopener" class="text-red-400 hover:text-red-300 font-semibold transition-colors flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> SP4N-LAPOR! Nasional &nearr;</a></li>
+                        <li><a href="https://komisiinformasi.jatimprov.go.id/" target="_blank" rel="noopener" class="text-gray-300 hover:text-tosca-300 transition-colors">&rarr; Komisi Informasi Jatim &nearr;</a></li>
+                        <li><a href="https://ppid.jatimprov.go.id/" target="_blank" rel="noopener" class="text-gray-300 hover:text-tosca-300 transition-colors">&rarr; PPID Utama Pemprov Jatim &nearr;</a></li>
+                        <li><a href="{{ route('standar.faq') }}" class="text-gray-300 hover:text-tosca-300 transition-colors">&rarr; FAQ & Kebijakan Privasi</a></li>
+                        <li><a href="{{ route('standar.kontak') }}" class="text-gray-300 hover:text-tosca-300 transition-colors">&rarr; Kontak & Peta Lokasi</a></li>
+                        <li><a href="{{ route('sitemap') }}" class="text-gray-300 hover:text-tosca-300 transition-colors">&rarr; Peta Situs (Sitemap XML)</a></li>
                     </ul>
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-500">
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-400">
                 <p>&copy; {{ date('Y') }} PPID Dinas Kepemudaan dan Olahraga Provinsi Jawa Timur.</p>
-                <p>Sesuai UU No. 14/2008 (KIP), Perki No. 1/2021, & UU No. 27/2022 (PDP).</p>
+                <p class="text-gray-500">Sesuai UU No. 14/2008 (KIP), Perki No. 1/2021, & UU No. 27/2022 (PDP).</p>
             </div>
         </div>
     </footer>
@@ -645,25 +672,40 @@
 
         <!-- Panel Body -->
         <div class="flex-1 overflow-y-auto p-5 space-y-6 text-gray-800">
-            <!-- 1. Suara & Narasi Layar (Screen Reader) -->
-            <div class="space-y-2">
+            <!-- 1. Suara & Narasi Layar (Hover-to-Speech) -->
+            <div class="space-y-3">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-black uppercase tracking-wider text-tosca-700 flex items-center gap-1.5">
-                        <span>🔊</span> Pembaca Layar Suara (Text-to-Speech)
+                        <span>🔊</span> Narasi Suara Kursor (Hover-to-Speech)
                     </span>
-                    <span id="badge-tts" class="text-[10px] px-2 py-0.5 rounded font-bold bg-gray-100 text-gray-500">Standby</span>
+                    <span id="badge-tts" class="text-[10px] px-2 py-0.5 rounded font-bold bg-gray-100 text-gray-500">Nonaktif</span>
                 </div>
+                
+                <div class="p-3 bg-gradient-to-r from-tosca-50 to-emerald-50 border border-tosca-200 rounded-xl space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-gray-800">Suara Saat Kursor Diarahkan</div>
+                            <div class="text-[10px] text-tosca-700 font-semibold">Tidak membaca otomatis seluruh halaman</div>
+                        </div>
+                        <button type="button" id="btnToggleHoverTts" onclick="toggleHoverTts()"
+                            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-gray-300"
+                            role="switch" aria-checked="false">
+                            <span id="toggleTtsKnob" aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-gray-600 leading-relaxed">
+                        Arahkan mouse ke judul, kalimat, tombol, atau teks apapun pada halaman untuk mendengarkan bacaan suaranya.
+                    </p>
+                </div>
+
                 <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="startSpeech()" class="px-3 py-2.5 bg-tosca-50 hover:bg-tosca-100 text-tosca-800 font-bold rounded-xl text-xs flex items-center justify-center gap-2 border border-tosca-200 transition-all">
-                        <span>▶️</span> Bacakan Halaman
+                    <button type="button" onclick="testHoverTtsPrompt()" class="px-3 py-2 bg-tosca-100 hover:bg-tosca-200 text-tosca-900 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 border border-tosca-300 transition-all">
+                        <span>🔊</span> Tes Suara
                     </button>
-                    <button type="button" onclick="stopSpeech()" class="px-3 py-2.5 bg-gray-50 hover:bg-red-50 text-gray-700 hover:text-red-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2 border border-gray-200 hover:border-red-200 transition-all">
+                    <button type="button" onclick="stopSpeech()" class="px-3 py-2 bg-gray-100 hover:bg-red-50 text-gray-700 hover:text-red-700 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 border border-gray-200 hover:border-red-200 transition-all">
                         <span>⏹️</span> Hentikan Suara
                     </button>
                 </div>
-                <p class="text-[11px] text-gray-500 italic">
-                    💡 Tip: Anda juga dapat menyeleksi/memblok teks manapun di halaman ini untuk mendengarkan bacaan suaranya secara spesifik.
-                </p>
             </div>
 
             <!-- 2. Ukuran Huruf (Font Sizing) -->
@@ -847,45 +889,73 @@
             }
         });
 
-        // 2. Pembaca Layar Suara (Text-to-Speech Web API)
+        // 2. Pembaca Layar Suara Hover Kursor (Text-to-Speech Web API)
         let currentUtterance = null;
         let isSpeaking = false;
+        let hoverTtsEnabled = localStorage.getItem('ppid_hover_tts') === 'true';
+        let hoverDebounceTimer = null;
+        let currentHighlightedEl = null;
+        let lastSpokenText = '';
 
         function updateTtsStatus(status, text) {
             const badge = document.getElementById('badge-tts');
             const bubble = document.getElementById('speech-status-bubble');
             const statusText = document.getElementById('speech-status-text');
+            const toggleBtn = document.getElementById('btnToggleHoverTts');
+            const toggleKnob = document.getElementById('toggleTtsKnob');
 
             if (badge) {
-                badge.textContent = status;
-                badge.className = status === 'Berbunyi' 
-                    ? 'text-[10px] px-2 py-0.5 rounded font-bold bg-emerald-100 text-emerald-800' 
-                    : 'text-[10px] px-2 py-0.5 rounded font-bold bg-gray-100 text-gray-500';
+                if (hoverTtsEnabled) {
+                    badge.textContent = status === 'Berbunyi' ? 'Membacakan...' : 'Kursor Aktif';
+                    badge.className = status === 'Berbunyi' 
+                        ? 'text-[10px] px-2 py-0.5 rounded font-bold bg-emerald-100 text-emerald-800 animate-pulse' 
+                        : 'text-[10px] px-2 py-0.5 rounded font-bold bg-tosca-100 text-tosca-800';
+                } else {
+                    badge.textContent = 'Nonaktif';
+                    badge.className = 'text-[10px] px-2 py-0.5 rounded font-bold bg-gray-100 text-gray-500';
+                }
+            }
+
+            if (toggleBtn && toggleKnob) {
+                if (hoverTtsEnabled) {
+                    toggleBtn.classList.remove('bg-gray-300');
+                    toggleBtn.classList.add('bg-tosca-600');
+                    toggleBtn.setAttribute('aria-checked', 'true');
+                    toggleKnob.classList.remove('translate-x-0');
+                    toggleKnob.classList.add('translate-x-5');
+                } else {
+                    toggleBtn.classList.remove('bg-tosca-600');
+                    toggleBtn.classList.add('bg-gray-300');
+                    toggleBtn.setAttribute('aria-checked', 'false');
+                    toggleKnob.classList.remove('translate-x-5');
+                    toggleKnob.classList.add('translate-x-0');
+                }
             }
 
             if (bubble && statusText) {
                 if (status === 'Berbunyi') {
                     bubble.classList.remove('hidden');
-                    statusText.textContent = text || 'Membacakan konten...';
-                } else {
+                    statusText.textContent = text ? (text.length > 30 ? text.substring(0, 30) + '...' : text) : 'Membacakan teks kursor...';
+                } else if (!hoverTtsEnabled) {
                     bubble.classList.add('hidden');
                 }
             }
         }
 
-        function speakText(text) {
+        function speakText(text, callback) {
             if (!('speechSynthesis' in window)) {
-                alert('Peramban Anda tidak mendukung fitur sintesis suara (Text-to-Speech).');
                 return;
             }
 
             window.speechSynthesis.cancel();
 
             if (!text || text.trim() === '') {
-                text = "Tidak ada teks yang dapat dibacakan.";
+                return;
             }
 
             const cleanText = text.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
+            if (cleanText.length === 0) return;
+
             currentUtterance = new SpeechSynthesisUtterance(cleanText);
 
             // Sesuaikan bahasa narasi suara dengan bahasa yang sedang dipilih
@@ -899,17 +969,18 @@
                 'ja': 'ja-JP'
             };
             currentUtterance.lang = langMap[currentLang] || 'id-ID';
-            currentUtterance.rate = 0.95; // Kecepatan nyaman untuk pendengar
+            currentUtterance.rate = 1.0;
             currentUtterance.pitch = 1.0;
 
             currentUtterance.onstart = function() {
                 isSpeaking = true;
-                updateTtsStatus('Berbunyi', 'Membacakan konten...');
+                updateTtsStatus('Berbunyi', cleanText);
             };
 
             currentUtterance.onend = function() {
                 isSpeaking = false;
                 updateTtsStatus('Standby');
+                if (callback) callback();
             };
 
             currentUtterance.onerror = function() {
@@ -920,26 +991,84 @@
             window.speechSynthesis.speak(currentUtterance);
         }
 
-        function startSpeech() {
-            // Prioritaskan membaca teks yang sedang diseleksi / diblok mouse
-            const selectedText = window.getSelection().toString();
-            if (selectedText && selectedText.trim().length > 0) {
-                speakText(selectedText);
-                return;
-            }
-
-            // Jika tidak ada seleksi, bacakan konten utama halaman
-            const mainContent = document.querySelector('main') || document.body;
-            speakText(mainContent.innerText);
-        }
-
         function stopSpeech() {
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
             }
             isSpeaking = false;
+            lastSpokenText = '';
+            clearTtsHighlight();
             updateTtsStatus('Standby');
         }
+
+        function clearTtsHighlight() {
+            if (currentHighlightedEl) {
+                currentHighlightedEl.classList.remove('tts-hover-active');
+                currentHighlightedEl = null;
+            }
+        }
+
+        function toggleHoverTts(forceState) {
+            hoverTtsEnabled = typeof forceState === 'boolean' ? forceState : !hoverTtsEnabled;
+            localStorage.setItem('ppid_hover_tts', hoverTtsEnabled ? 'true' : 'false');
+            stopSpeech();
+            updateTtsStatus('Standby');
+
+            if (hoverTtsEnabled) {
+                speakText('Fitur suara kursor aktif. Arahkan mouse ke judul atau teks.');
+            }
+        }
+
+        function testHoverTtsPrompt() {
+            speakText('Halo! Anda berada di website resmi PPID Dinas Kepemudaan dan Olahraga Jawa Timur. Arahkan kursor Anda ke teks untuk mendengarkannya.');
+        }
+
+        // Listener Arahkan Mouse ke Teks & Judul (Hover-to-Speech)
+        document.addEventListener('mouseover', function(e) {
+            if (!hoverTtsEnabled) return;
+
+            // Cari elemen terdekat yang mengandung teks
+            const target = e.target.closest('h1, h2, h3, h4, h5, h6, p, a, button, label, th, td, li, dt, dd, blockquote');
+            if (!target) return;
+
+            // Abaikan jika berada di dalam panel kontrol aksesibilitas
+            if (target.closest('#a11y-panel') || target.closest('#speech-status-bubble') || target.closest('#btnOpenA11y')) {
+                return;
+            }
+
+            const rawText = target.innerText || target.textContent || '';
+            const cleanText = rawText.trim();
+
+            // Hindari teks kosong, terlalu pendek, atau container raksasa
+            if (cleanText.length < 2 || cleanText.length > 500) {
+                return;
+            }
+
+            // Jika teks sama dengan yang sedang dibacakan, jangan ulang terus menerus
+            if (cleanText === lastSpokenText && isSpeaking) {
+                return;
+            }
+
+            clearTimeout(hoverDebounceTimer);
+            hoverDebounceTimer = setTimeout(function() {
+                clearTtsHighlight();
+                currentHighlightedEl = target;
+                currentHighlightedEl.classList.add('tts-hover-active');
+                lastSpokenText = cleanText;
+
+                speakText(cleanText, function() {
+                    clearTtsHighlight();
+                });
+            }, 250); // Debounce 250ms agar pergerakan mouse yang natural tidak memicu suara berulang
+        });
+
+        document.addEventListener('mouseout', function(e) {
+            if (!hoverTtsEnabled) return;
+            const target = e.target.closest('h1, h2, h3, h4, h5, h6, p, a, button, label, th, td, li, dt, dd, blockquote');
+            if (target && target === currentHighlightedEl) {
+                clearTimeout(hoverDebounceTimer);
+            }
+        });
 
         // 3. Pengaturan Ukuran Huruf (Font Sizing)
         let currentFontSizeLevel = parseInt(localStorage.getItem('ppid_font_level') || '0');
@@ -1050,6 +1179,9 @@
         // 6. Reset Semua Pengaturan Aksesibilitas
         function resetAllA11y() {
             stopSpeech();
+            hoverTtsEnabled = false;
+            localStorage.removeItem('ppid_hover_tts');
+            updateTtsStatus('Standby');
             resetFontSize();
 
             const classesToRemove = [
@@ -1096,6 +1228,8 @@
 
         // Inisialisasi saat Halaman Dimuat
         document.addEventListener('DOMContentLoaded', function() {
+            // Restore Hover TTS UI
+            updateTtsStatus('Standby');
             // Restore High Contrast
             if (localStorage.getItem('ppid_high_contrast') === 'true') {
                 document.documentElement.classList.add('high-contrast');
