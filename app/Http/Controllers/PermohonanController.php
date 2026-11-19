@@ -106,7 +106,11 @@ class PermohonanController extends Controller
         }
 
         // Kirim notifikasi WhatsApp ke pemohon
-        WhatsAppService::notifyPermohonanBaru($permohonan);
+        try {
+            WhatsAppService::notifyPermohonanBaru($permohonan);
+        } catch (\Throwable $e) {
+            Log::error('Gagal kirim WhatsApp permohonan offline: ' . $e->getMessage());
+        }
 
         return redirect()->route('admin.permohonan.index')
             ->with('success', "Permohonan offline berhasil dicatat dengan Nomor Registrasi: {$permohonan->nomor_registrasi}");
@@ -351,7 +355,11 @@ class PermohonanController extends Controller
         }
 
         // Kirim notifikasi WhatsApp ke pemohon
-        WhatsAppService::notifyStatusUpdated($permohonan);
+        try {
+            WhatsAppService::notifyStatusUpdated($permohonan);
+        } catch (\Throwable $e) {
+            Log::error('Gagal mengirim WhatsApp status permohonan: ' . $e->getMessage());
+        }
 
         return redirect()->back()->with('success', 'Status permohonan [' . ($permohonan->nomor_registrasi ?? $permohonan->id) . '] berhasil diperbarui menjadi ' . ucfirst($permohonan->status) . '!');
     }
@@ -454,7 +462,11 @@ class PermohonanController extends Controller
         }
 
         // Kirim notifikasi WhatsApp ke pemohon
-        WhatsAppService::notifyPermohonanBaru($permohonan);
+        try {
+            WhatsAppService::notifyPermohonanBaru($permohonan);
+        } catch (\Throwable $e) {
+            Log::error('Gagal kirim WhatsApp permohonan offline: ' . $e->getMessage());
+        }
 
         session(['lacak_verified_permohonan_id' => $permohonan->id]);
 

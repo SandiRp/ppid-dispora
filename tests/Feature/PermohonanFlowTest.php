@@ -157,4 +157,38 @@ class PermohonanFlowTest extends TestCase
         $this->actingAs($admin)->get('/admin/dashboard')->assertStatus(200);
         $this->actingAs($admin)->get('/admin/keberatan')->assertStatus(200);
     }
+
+    public function test_update_status_permohonan_ke_selesai_berhasil_meskipun_nomor_telepon_null(): void
+    {
+        $admin = User::create([
+            'name' => 'Admin Test',
+            'email' => 'admin.test@example.com',
+            'password' => Hash::make('password123'),
+            'role' => 'admin',
+        ]);
+
+        $permohonan = Permohonan::create([
+            'nama_lengkap' => 'Pemohon Lama',
+            'nik_identitas' => '3578010101900001',
+            'email' => 'pemohon.lama@example.com',
+            'nomor_telepon' => null, // nomor telepon null
+            'nomor_registrasi' => 'REG-PPID-TEST-001',
+            'kategori' => 'perorangan',
+            'rincian_informasi' => 'Uji coba permohonan',
+            'tujuan_penggunaan' => 'Penelitian',
+            'status' => 'menunggu',
+        ]);
+
+        $response = $this->actingAs($admin)->put("/admin/permohonan/{$permohonan->id}/status", [
+            'status' => 'selesai',
+            'catatan_admin' => 'Informasi telah siap diberikan.',
+        ]);
+
+        $response->assertRedirect();
+        $this->assertDatabaseHas('permohonans', [
+            'id' => $permohonan->id,
+            'status' => 'selesai',
+            'catatan_admin' => 'Informasi telah siap diberikan.',
+        ]);
+    }
 }

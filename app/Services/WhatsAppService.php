@@ -11,8 +11,12 @@ class WhatsAppService
      * Kirim pesan teks WhatsApp ke nomor tujuan
      * Format nomor otomatis dinormalisasi ke format internasional (misal 0812 -> 62812)
      */
-    public static function send(string $nomorHp, string $pesan): bool
+    public static function send(?string $nomorHp, string $pesan): bool
     {
+        if (empty($nomorHp)) {
+            return false;
+        }
+
         $token = config('services.whatsapp.token');
         $endpoint = config('services.whatsapp.endpoint', 'https://api.fonnte.com/send');
 
@@ -23,6 +27,10 @@ class WhatsAppService
 
         // Normalisasi nomor telepon
         $target = preg_replace('/[^0-9]/', '', $nomorHp);
+        if (empty($target)) {
+            return false;
+        }
+
         if (str_starts_with($target, '08')) {
             $target = '628' . substr($target, 2);
         }
@@ -54,6 +62,10 @@ class WhatsAppService
      */
     public static function notifyPermohonanBaru($permohonan): void
     {
+        if (empty($permohonan->nomor_telepon)) {
+            return;
+        }
+
         $pesan = "Halo {$permohonan->nama_lengkap},\n\n"
                . "Permohonan Informasi Publik Anda di *PPID Dispora Jawa Timur* telah berhasil diajukan dengan:\n"
                . "📋 *Nomor Registrasi:* {$permohonan->nomor_registrasi}\n"
@@ -69,6 +81,10 @@ class WhatsAppService
      */
     public static function notifyStatusUpdated($permohonan): void
     {
+        if (empty($permohonan->nomor_telepon)) {
+            return;
+        }
+
         $statusStr = strtoupper($permohonan->status);
         $pesan = "Halo {$permohonan->nama_lengkap},\n\n"
                . "Status permohonan informasi Anda (*{$permohonan->nomor_registrasi}*) telah diperbarui menjadi:\n"
