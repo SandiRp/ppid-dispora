@@ -6,7 +6,7 @@
     <div class="max-w-4xl mx-auto space-y-8">
 
         <div class="text-center pb-6">
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">Maklumat Pelayanan</h1>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ $setting->judul ?? 'Maklumat Pelayanan' }}</h1>
             <p class="text-gray-500">Janji dan komitmen kami kepada masyarakat.</p>
         </div>
 

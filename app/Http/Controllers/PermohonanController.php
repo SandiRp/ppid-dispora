@@ -232,7 +232,7 @@ class PermohonanController extends Controller
                     $item->created_at ? $item->created_at->format('Y-m-d H:i') : '-',
                     $item->nama_lengkap,
                     ucfirst($item->kategori),
-                    "'" . $item->nik_identitas, // Prefiks kutip agar tidak terpotong ilmiah di Excel
+                    "'" . $item->masked_nik, // NIK disamarkan sesuai UU PDP & prefiks kutip untuk Excel
                     $item->email,
                     "'" . $item->nomor_telepon,
                     $item->rincian_informasi,

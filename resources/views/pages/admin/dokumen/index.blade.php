@@ -97,16 +97,18 @@
                                             title="Edit Dokumen">
                                             Edit
                                         </a>
-                                        <form action="{{ route('admin.dokumen.destroy', $item->id) }}" method="POST"
-                                            onsubmit="return confirm('Yakin ingin menghapus dokumen ini? File PDF juga akan terhapus.');"
-                                            class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                class="inline-flex items-center justify-center px-2 py-1.5 bg-red-50 hover:bg-red-500 hover:text-white text-red-600 text-xs font-semibold rounded border border-red-200 transition-colors">
-                                                Hapus
-                                            </button>
-                                        </form>
+                                        @if (auth()->user()?->role === 'superadmin')
+                                            <form action="{{ route('admin.dokumen.destroy', $item->id) }}" method="POST"
+                                                onsubmit="return confirm('Yakin ingin menghapus dokumen ini? File PDF juga akan terhapus.');"
+                                                class="inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit"
+                                                    class="inline-flex items-center justify-center px-2 py-1.5 bg-red-50 hover:bg-red-500 hover:text-white text-red-600 text-xs font-semibold rounded border border-red-200 transition-colors">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>

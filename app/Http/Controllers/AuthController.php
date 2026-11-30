@@ -8,19 +8,23 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use App\Models\User;
 use Carbon\Carbon;
 
 class AuthController extends Controller
 {
+    public const MAX_LOGIN_ATTEMPTS = 5;
+    public const LOCKOUT_SECONDS = 900; // 15 menit
+
     // Menampilkan halaman form login
     public function login()
     {
         return view('auth.login');
     }
 
-    // Memproses data login
+    // Memproses data login dengan proteksi kunci akun setelah 5x gagal login
     public function authenticate(Request $request)
     {
         $credentials = $request->validate([
@@ -28,7 +32,26 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
+        $email = Str::lower(trim($credentials['email']));
+        $throttleKey = 'login-lockout:' . $email;
+
+        if (RateLimiter::tooManyAttempts($throttleKey, self::MAX_LOGIN_ATTEMPTS)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            $minutes = (int) ceil($seconds / 60);
+
+            \App\Models\AuditLog::record(
+                'LOGIN_LOCKED',
+                'auth',
+                "Percobaan login ditolak karena akun {$email} sedang terkunci sementara ({$seconds} detik tersisa)"
+            );
+
+            return back()->withErrors([
+                'email' => "Akun dikunci sementara karena 5 kali gagal login. Silakan coba lagi dalam {$minutes} menit ({$seconds} detik).",
+            ])->onlyInput('email');
+        }
+
         if (Auth::attempt($credentials)) {
+            RateLimiter::clear($throttleKey);
             $request->session()->regenerate();
 
             \App\Models\AuditLog::record('LOGIN', 'auth', 'Petugas berhasil login ke sistem');
@@ -37,9 +60,26 @@ class AuthController extends Controller
             return redirect()->intended(route('admin.dashboard'))->with('success', 'Selamat datang kembali, ' . Auth::user()->name . '!');
         }
 
+        // Catat kegagalan login (berlaku selama 15 menit)
+        RateLimiter::hit($throttleKey, self::LOCKOUT_SECONDS);
+        $attempts = RateLimiter::attempts($throttleKey);
+        $remaining = max(0, self::MAX_LOGIN_ATTEMPTS - $attempts);
+
+        \App\Models\AuditLog::record(
+            'LOGIN_FAILED',
+            'auth',
+            "Gagal login untuk email {$email} (percobaan gagal ke-{$attempts} dari " . self::MAX_LOGIN_ATTEMPTS . ")"
+        );
+
+        if ($remaining === 0) {
+            return back()->withErrors([
+                'email' => 'Anda telah 5 kali gagal login. Akun ini dikunci sementara selama 15 menit demi keamanan.',
+            ])->onlyInput('email');
+        }
+
         // Jika gagal, kembalikan ke halaman login dengan pesan error
         return back()->withErrors([
-            'email' => 'Email atau password yang Anda masukkan salah.',
+            'email' => "Email atau password yang Anda masukkan salah. Sisa percobaan sebelum akun dikunci: {$remaining} kali.",
         ])->onlyInput('email');
     }
 

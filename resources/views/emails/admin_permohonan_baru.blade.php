@@ -124,7 +124,7 @@
                 </tr>
                 <tr>
                     <td class="label">NIK / Identitas</td>
-                    <td class="value">{{ $permohonan->nik_identitas }}</td>
+                    <td class="value">{{ $permohonan->masked_nik }}</td>
                 </tr>
                 <tr>
                     <td class="label">Email Pemohon</td>

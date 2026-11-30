@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use Tests\TestCase;
 use App\Models\Permohonan;
 use App\Models\User;
+use App\Models\ProfilSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
@@ -136,13 +137,48 @@ class PermohonanFlowTest extends TestCase
             'role' => 'superadmin',
         ]);
 
-        // Operator ditolak (403)
+        // Operator ditolak (403) untuk audit-logs, namun diizinkan (200) untuk kelola konten profil website
         $this->actingAs($operator)->get('/admin/audit-logs')->assertStatus(403);
-        $this->actingAs($operator)->get('/admin/profil-setting')->assertStatus(403);
+        $this->actingAs($operator)->get('/admin/profil-setting')->assertStatus(200);
 
         // Superadmin diizinkan (200)
         $this->actingAs($superadmin)->get('/admin/audit-logs')->assertStatus(200);
         $this->actingAs($superadmin)->get('/admin/profil-setting')->assertStatus(200);
+    }
+
+    public function test_admin_dapat_mengubah_gambar_struktur_organisasi(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::create([
+            'name' => 'Admin Konten',
+            'email' => 'admin.konten@example.com',
+            'password' => Hash::make('password123'),
+            'role' => 'operator',
+        ]);
+
+        $fileGambar = UploadedFile::fake()->image('bagan_baru.png', 800, 600);
+
+        $response = $this->actingAs($admin)->put('/admin/profil-setting/struktur', [
+            'judul' => 'Bagan Struktur PPID 2026 Terbaru',
+            'konten' => 'Penjelasan alur koordinasi kepemudaan',
+            'gambar' => $fileGambar,
+        ]);
+
+        $response->assertRedirect();
+        $this->assertDatabaseHas('profil_settings', [
+            'key' => 'struktur',
+            'judul' => 'Bagan Struktur PPID 2026 Terbaru',
+        ]);
+
+        $setting = ProfilSetting::where('key', 'struktur')->first();
+        $this->assertNotNull($setting->gambar);
+        Storage::disk('public')->assertExists($setting->gambar);
+
+        // Halaman publik menampilkan judul dan gambar baru
+        $this->get('/profil/struktur-organisasi')
+            ->assertStatus(200)
+            ->assertSee('Bagan Struktur PPID 2026 Terbaru');
     }
 
     public function test_admin_dashboard_dan_keberatan_dapat_diakses_oleh_admin(): void
@@ -190,5 +226,86 @@ class PermohonanFlowTest extends TestCase
             'status' => 'selesai',
             'catatan_admin' => 'Informasi telah siap diberikan.',
         ]);
+        $this->assertSame('3578********0001', $permohonan->masked_nik);
+    }
+
+    public function test_whitelist_key_profil_dan_pembatasan_destroy_superadmin(): void
+    {
+        $operator = User::create([
+            'name' => 'Operator Konten',
+            'email' => 'op.konten@example.com',
+            'password' => Hash::make('password123'),
+            'role' => 'operator',
+        ]);
+
+        $superadmin = User::create([
+            'name' => 'Superadmin Konten',
+            'email' => 'sa.konten@example.com',
+            'password' => Hash::make('password123'),
+            'role' => 'superadmin',
+        ]);
+
+        // Key liar di luar whitelist ditolak 404
+        $this->actingAs($operator)->put('/admin/profil-setting/key_liar_tidak_valid', [
+            'judul' => 'Test Liar',
+            'konten' => 'Isi liar',
+        ])->assertStatus(404);
+
+        // Rich text Quill disanitasi (script dihapus, tag tebal dipertahankan)
+        $this->actingAs($operator)->put('/admin/profil-setting/profil_ppid', [
+            'judul' => 'Profil PPID Resmi',
+            'konten' => '<p><strong>Komitmen Transparansi</strong></p><script>alert(1)</script>',
+        ])->assertRedirect();
+
+        $profil = ProfilSetting::where('key', 'profil_ppid')->first();
+        $this->assertStringContainsString('<strong>Komitmen Transparansi</strong>', $profil->konten);
+        $this->assertStringNotContainsString('<script>', $profil->konten);
+
+        // Buat berita uji, operator ditolak (403) saat hapus, superadmin diizinkan
+        $berita = \App\Models\Berita::create([
+            'judul' => 'Berita Uji Hapus',
+            'slug' => 'berita-uji-hapus',
+            'kategori' => 'Informasi',
+            'konten' => 'Konten berita uji',
+            'tanggal_publish' => now(),
+            'status' => 'published',
+        ]);
+
+        $this->actingAs($operator)->delete("/admin/berita/{$berita->id}")->assertStatus(403);
+        $this->assertDatabaseHas('beritas', ['id' => $berita->id]);
+
+        $this->actingAs($superadmin)->delete("/admin/berita/{$berita->id}")->assertRedirect();
+        $this->assertDatabaseMissing('beritas', ['id' => $berita->id]);
+    }
+
+    public function test_penguncian_akun_petugas_setelah_5x_gagal_login(): void
+    {
+        \Illuminate\Support\Facades\RateLimiter::clear('login-lockout:petugas.lock@example.com');
+
+        User::create([
+            'name' => 'Petugas Lockout',
+            'email' => 'petugas.lock@example.com',
+            'password' => Hash::make('PasswordBenar123'),
+            'role' => 'operator',
+        ]);
+
+        // 5 kali percobaan gagal
+        for ($i = 1; $i <= 5; $i++) {
+            $res = $this->post('/login', [
+                'email' => 'petugas.lock@example.com',
+                'password' => 'PasswordSalah',
+            ]);
+            $res->assertSessionHasErrors('email');
+        }
+
+        // Percobaan ke-6 meskipun password BENAR tetap ditolak karena akun terkunci sementara
+        $lockedRes = $this->post('/login', [
+            'email' => 'petugas.lock@example.com',
+            'password' => 'PasswordBenar123',
+        ]);
+        $lockedRes->assertSessionHasErrors('email');
+        $this->assertGuest();
+
+        \Illuminate\Support\Facades\RateLimiter::clear('login-lockout:petugas.lock@example.com');
     }
 }

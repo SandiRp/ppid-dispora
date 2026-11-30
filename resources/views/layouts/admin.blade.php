@@ -95,15 +95,13 @@
 
             <p class="px-3 text-xs font-bold text-tosca-400 uppercase tracking-wider mb-2 mt-6">Kelola Konten</p>
 
-            @if (auth()->user()?->role === 'superadmin')
-                <a href="{{ route('admin.profil-setting.index') }}"
-                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors {{ request()->routeIs('admin.profil-setting.*') ? 'bg-tosca-800 text-white font-semibold border-l-4 border-tosca-400' : 'text-tosca-100 hover:bg-tosca-800/50 hover:text-white' }}">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                    </svg>
-                    Halaman Profil (CMS)
-                </a>
-            @endif
+            <a href="{{ route('admin.profil-setting.index') }}"
+                class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors {{ request()->routeIs('admin.profil-setting.*') ? 'bg-tosca-800 text-white font-semibold border-l-4 border-tosca-400' : 'text-tosca-100 hover:bg-tosca-800/50 hover:text-white' }}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                </svg>
+                Kelola Menu Profil
+            </a>
 
             <a href="{{ route('admin.berita.index') }}"
                 class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors {{ request()->routeIs('admin.berita.*') ? 'bg-tosca-800 text-white font-semibold border-l-4 border-tosca-400' : 'text-tosca-100 hover:bg-tosca-800/50 hover:text-white' }}">

@@ -3,10 +3,26 @@
 @section('title', 'Visi & Misi PPID - Dispora Jatim')
 
 @section('content')
+    @php
+        $visiContent = null;
+        $misiItems = [];
+        if (!empty($setting?->konten)) {
+            $decoded = json_decode($setting->konten, true);
+            if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+                $visiContent = $decoded['visi'] ?? null;
+                if (!empty($decoded['misi'])) {
+                    $misiItems = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $decoded['misi']))));
+                }
+            } else {
+                $visiContent = $setting->konten;
+            }
+        }
+    @endphp
+
     <div class="max-w-5xl mx-auto space-y-10">
 
         <div class="text-center pb-4">
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">Visi & Misi Pelayanan</h1>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ $setting->judul ?? 'Visi & Misi Pelayanan' }}</h1>
             <p class="text-gray-500">Komitmen kami dalam memberikan layanan informasi publik yang prima.</p>
         </div>
 
@@ -21,9 +37,8 @@
                     </svg>
 
                     <h2 class="text-2xl font-bold text-tosca-100 mb-4 tracking-wider uppercase">Visi</h2>
-                    <p class="text-2xl md:text-3xl font-medium text-white leading-relaxed relative z-10 italic">
-                        "Terwujudnya Pelayanan Informasi Publik yang Transparan, Akuntabel, dan Inovatif di Bidang
-                        Kepemudaan dan Keolahragaan Jawa Timur."
+                    <p class="text-2xl md:text-3xl font-medium text-white leading-relaxed relative z-10 italic whitespace-pre-line">
+                        "{{ $visiContent ?: 'Terwujudnya Pelayanan Informasi Publik yang Transparan, Akuntabel, dan Inovatif di Bidang Kepemudaan dan Keolahragaan Jawa Timur.' }}"
                     </p>
                 </div>
             </div>
@@ -41,34 +56,45 @@
                     </h2>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="flex gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
-                            <div
-                                class="flex-shrink-0 w-8 h-8 rounded-full bg-tosca-500 text-white flex items-center justify-center font-bold">
-                                1</div>
-                            <p class="text-gray-700">Meningkatkan kualitas tata kelola pelayanan informasi publik yang
-                                cepat, mudah, dan terukur.</p>
-                        </div>
-                        <div class="flex gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
-                            <div
-                                class="flex-shrink-0 w-8 h-8 rounded-full bg-tosca-500 text-white flex items-center justify-center font-bold">
-                                2</div>
-                            <p class="text-gray-700">Mengembangkan sistem informasi dan dokumentasi berbasis teknologi
-                                digital yang inklusif.</p>
-                        </div>
-                        <div class="flex gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
-                            <div
-                                class="flex-shrink-0 w-8 h-8 rounded-full bg-tosca-500 text-white flex items-center justify-center font-bold">
-                                3</div>
-                            <p class="text-gray-700">Meningkatkan kompetensi dan profesionalisme SDM pengelola layanan
-                                informasi publik.</p>
-                        </div>
-                        <div class="flex gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
-                            <div
-                                class="flex-shrink-0 w-8 h-8 rounded-full bg-tosca-500 text-white flex items-center justify-center font-bold">
-                                4</div>
-                            <p class="text-gray-700">Mendorong partisipasi aktif masyarakat melalui keterbukaan informasi
-                                kepemudaan dan olahraga.</p>
-                        </div>
+                        @if (!empty($misiItems))
+                            @foreach ($misiItems as $index => $item)
+                                <div class="flex gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                                    <div
+                                        class="flex-shrink-0 w-8 h-8 rounded-full bg-tosca-500 text-white flex items-center justify-center font-bold">
+                                        {{ $index + 1 }}</div>
+                                    <p class="text-gray-700 leading-relaxed">{{ $item }}</p>
+                                </div>
+                            @endforeach
+                        @else
+                            <div class="flex gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-tosca-500 text-white flex items-center justify-center font-bold">
+                                    1</div>
+                                <p class="text-gray-700">Meningkatkan kualitas tata kelola pelayanan informasi publik yang
+                                    cepat, mudah, dan terukur.</p>
+                            </div>
+                            <div class="flex gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-tosca-500 text-white flex items-center justify-center font-bold">
+                                    2</div>
+                                <p class="text-gray-700">Mengembangkan sistem informasi dan dokumentasi berbasis teknologi
+                                    digital yang inklusif.</p>
+                            </div>
+                            <div class="flex gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-tosca-500 text-white flex items-center justify-center font-bold">
+                                    3</div>
+                                <p class="text-gray-700">Meningkatkan kompetensi dan profesionalisme SDM pengelola layanan
+                                    informasi publik.</p>
+                            </div>
+                            <div class="flex gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                                <div
+                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-tosca-500 text-white flex items-center justify-center font-bold">
+                                    4</div>
+                                <p class="text-gray-700">Mendorong partisipasi aktif masyarakat melalui keterbukaan informasi
+                                    kepemudaan dan olahraga.</p>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>

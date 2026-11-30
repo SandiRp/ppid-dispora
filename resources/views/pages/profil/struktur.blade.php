@@ -6,7 +6,7 @@
     <div class="max-w-5xl mx-auto space-y-8">
 
         <div class="text-center pb-6 border-b border-gray-200">
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">Struktur Organisasi PPID</h1>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ $setting->judul ?? 'Struktur Organisasi PPID' }}</h1>
             <p class="text-gray-500">Bagan Susunan Keanggotaan Pejabat Pengelola Informasi dan Dokumentasi (PPID)</p>
         </div>
 

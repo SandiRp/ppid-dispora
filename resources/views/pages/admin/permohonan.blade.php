@@ -157,6 +157,7 @@
 
                                 <td class="py-4 px-5">
                                     <div class="font-bold text-gray-900">{{ $item->nama_lengkap }}</div>
+                                    <div class="text-xs text-gray-500 font-mono" title="NIK disamarkan sesuai UU No. 27/2022 (PDP)">NIK: {{ $item->masked_nik }}</div>
                                     <div class="text-xs text-gray-500 font-mono">{{ $item->email }}</div>
                                     <div class="text-xs text-gray-500 font-mono">{{ $item->nomor_telepon }}</div>
                                     <span class="inline-block mt-1 px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-[10px] font-bold uppercase">

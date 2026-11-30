@@ -26,6 +26,8 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: ppid_dispora_db
+      MYSQL_USER: ${DB_USERNAME:-ppid_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-ppid_app_2026}
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_ppid_2026}
       TZ: Asia/Jakarta
     volumes:

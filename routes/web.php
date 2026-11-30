@@ -55,7 +55,7 @@ Route::prefix('laporan')->name('laporan.')->group(function () {
 
 // Survei Kepuasan Masyarakat (IKM)
 Route::get('/survei-ikm', [\App\Http\Controllers\SurveiController::class, 'create'])->name('survei.create');
-Route::post('/survei-ikm', [\App\Http\Controllers\SurveiController::class, 'store'])->name('survei.store');
+Route::post('/survei-ikm', [\App\Http\Controllers\SurveiController::class, 'store'])->name('survei.store')->middleware('throttle:5,1');
 
 // Rute untuk Sistem Permohonan Informasi
 Route::get('/ajukan-permohonan', [PermohonanController::class, 'create'])->name('permohonan.create');
@@ -71,7 +71,7 @@ Route::post('/pengajuan-keberatan', [\App\Http\Controllers\KeberatanController::
 
 // --- RUTE LOGIN & LUPA PASSWORD ---
 Route::get('/login', [App\Http\Controllers\AuthController::class, 'login'])->name('login')->middleware('guest');
-Route::post('/login', [App\Http\Controllers\AuthController::class, 'authenticate'])->name('authenticate')->middleware('throttle:5,1');
+Route::post('/login', [App\Http\Controllers\AuthController::class, 'authenticate'])->name('authenticate')->middleware('throttle:20,1');
 Route::get('/forgot-password', [App\Http\Controllers\AuthController::class, 'forgotPasswordForm'])->name('password.request')->middleware('guest');
 Route::post('/forgot-password', [App\Http\Controllers\AuthController::class, 'sendResetLink'])->name('password.email')->middleware(['guest', 'throttle:5,1']);
 Route::get('/reset-password/{token}', [App\Http\Controllers\AuthController::class, 'resetPasswordForm'])->name('password.reset')->middleware('guest');
@@ -106,21 +106,32 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/survei-ikm/export', [\App\Http\Controllers\SurveiController::class, 'export'])->name('survei.export');
     Route::get('/survei-ikm', [\App\Http\Controllers\SurveiController::class, 'adminIndex'])->name('survei.index');
 
-    // Menu Khusus Super Admin (Manajemen Pengguna, Audit Log, & CMS Profil)
+    // Menu & Aksi Hapus Permanen Khusus Super Admin (Manajemen Pengguna, Audit Log, & Destroy Konten)
     Route::middleware('role:superadmin')->group(function () {
         Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
         Route::get('/audit-logs', [\App\Http\Controllers\Admin\AuditLogController::class, 'index'])->name('audit-logs.index');
-        Route::get('/profil-setting', [\App\Http\Controllers\Admin\ProfilSettingController::class, 'index'])->name('profil-setting.index');
-        Route::put('/profil-setting/{key}', [\App\Http\Controllers\Admin\ProfilSettingController::class, 'update'])->name('profil-setting.update');
+
+        // Aksi Hapus Permanen (Destroy) dibatasi hanya untuk Super Admin
+        Route::resource('berita', App\Http\Controllers\BeritaController::class)->only(['destroy']);
+        Route::resource('dokumen', App\Http\Controllers\DokumenController::class)->only(['destroy']);
+        Route::resource('informasi', App\Http\Controllers\InformasiController::class)->only(['destroy']);
+        Route::resource('laporan', App\Http\Controllers\LaporanController::class)->only(['destroy']);
+        Route::resource('agenda', App\Http\Controllers\AgendaController::class)->only(['destroy']);
     });
 
-    // Rute Baru untuk Kelola Berita
-    Route::resource('berita', App\Http\Controllers\BeritaController::class);
-    // Rute Baru untuk Kelola Dokumen
-    Route::resource('dokumen', App\Http\Controllers\DokumenController::class);
-    // Rute Baru untuk Kelola Daftar Informasi Publik
-    Route::resource('informasi', App\Http\Controllers\InformasiController::class);
-    Route::resource('laporan', App\Http\Controllers\LaporanController::class);
-    // Rute untuk kelola Agenda
-    Route::resource('agenda', App\Http\Controllers\AgendaController::class);
+    // Kelola Konten Halaman Profil Website (CMS) - Hanya untuk key resmi
+    Route::get('/profil-setting', [\App\Http\Controllers\Admin\ProfilSettingController::class, 'index'])->name('profil-setting.index');
+    Route::put('/profil-setting/{key}', [\App\Http\Controllers\Admin\ProfilSettingController::class, 'update'])
+        ->whereIn('key', \App\Http\Controllers\Admin\ProfilSettingController::ALLOWED_KEYS)
+        ->name('profil-setting.update');
+    Route::delete('/profil-setting/{key}/gambar', [\App\Http\Controllers\Admin\ProfilSettingController::class, 'hapusGambar'])
+        ->whereIn('key', \App\Http\Controllers\Admin\ProfilSettingController::ALLOWED_KEYS)
+        ->name('profil-setting.hapus-gambar');
+
+    // Rute untuk Kelola Berita, Dokumen, Daftar Informasi Publik, Laporan, dan Agenda (Selain Destroy)
+    Route::resource('berita', App\Http\Controllers\BeritaController::class)->except(['destroy']);
+    Route::resource('dokumen', App\Http\Controllers\DokumenController::class)->except(['destroy']);
+    Route::resource('informasi', App\Http\Controllers\InformasiController::class)->except(['destroy']);
+    Route::resource('laporan', App\Http\Controllers\LaporanController::class)->except(['destroy']);
+    Route::resource('agenda', App\Http\Controllers\AgendaController::class)->except(['destroy']);
 });

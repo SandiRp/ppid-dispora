@@ -55,6 +55,22 @@ class Permohonan extends Model
     }
 
     /**
+     * Samarkan NIK/Nomor Identitas sesuai UU No. 27 Tahun 2022 (PDP), contoh: 3578********0001
+     */
+    public function getMaskedNikAttribute(): string
+    {
+        $nik = trim((string) $this->nik_identitas);
+        if ($nik === '') {
+            return '-';
+        }
+        $len = strlen($nik);
+        if ($len <= 8) {
+            return substr($nik, 0, 2) . str_repeat('*', max(1, $len - 4)) . substr($nik, -2);
+        }
+        return substr($nik, 0, 4) . str_repeat('*', $len - 8) . substr($nik, -4);
+    }
+
+    /**
      * Hitung sisa hari kerja berdasarkan SLA UU 14/2008 (10 hari kerja + 7 hari kerja jika diperpanjang)
      * Mengembalikan array [ 'days_left' => int, 'status_sla' => 'normal'|'warning'|'expired', 'label' => string, 'is_extended' => bool ]
      */
