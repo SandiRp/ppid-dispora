@@ -82,7 +82,7 @@
                                             <a href="{{ asset('storage/' . $item->file_dokumen) }}" target="_blank"
                                                 class="inline-flex items-center justify-center px-2 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold rounded border border-gray-300 transition-colors"
                                                 title="Cek File">
-                                                Cek File
+                                                Lihat
                                             </a>
                                         @endif
                                         <a href="{{ route('admin.informasi.edit', $item->id) }}"

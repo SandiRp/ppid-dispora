@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Panel - PPID Dispora Jatim')</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('assets/images/logo.jpeg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/images/logo.jpeg') }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -39,8 +41,9 @@
         <div class="h-16 flex items-center justify-between px-6 bg-tosca-900 border-b border-tosca-800">
             <div class="flex items-center">
                 <div
-                    class="w-8 h-8 bg-white text-tosca-700 font-black rounded flex items-center justify-center text-xl mr-3">
-                    P
+                    class="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center mr-3 shadow-sm shrink-0 ring-1 ring-tosca-700/60">
+                    <img src="{{ asset('assets/images/logo.jpeg') }}" alt="Logo PPID Dispora"
+                        class="w-full h-full object-cover">
                 </div>
                 <span class="font-bold text-lg tracking-wide">Admin PPID</span>
             </div>

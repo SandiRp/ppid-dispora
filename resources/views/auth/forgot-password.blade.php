@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lupa Password Admin - PPID Dispora Jatim</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('assets/images/logo.jpeg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/images/logo.jpeg') }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -31,8 +33,9 @@
     <div class="max-w-md w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
         <div class="bg-tosca-600 p-8 text-center">
             <div
-                class="w-16 h-16 bg-white rounded-2xl mx-auto flex items-center justify-center text-tosca-600 font-black text-2xl mb-4 shadow-lg">
-                P
+                class="w-16 h-16 rounded-2xl overflow-hidden mx-auto flex items-center justify-center mb-4 shadow-lg ring-2 ring-tosca-500/40">
+                <img src="{{ asset('assets/images/logo.jpeg') }}" alt="Logo PPID Dispora"
+                    class="w-full h-full object-cover">
             </div>
             <h1 class="text-2xl font-bold text-white">Lupa Password Petugas</h1>
             <p class="text-tosca-100 text-sm mt-1">Masukkan email akun PPID Anda untuk menerima tautan pengaturan ulang kata sandi</p>

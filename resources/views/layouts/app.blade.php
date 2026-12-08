@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'PPID Dispora Jawa Timur - Portal Layanan Informasi Publik Resmi')</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('assets/images/logo.jpeg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('assets/images/logo.jpeg') }}">
 
     <!-- Meta SEO & Aksesibilitas -->
     <meta name="description" content="@yield('meta_description', 'Portal Resmi Pejabat Pengelola Informasi dan Dokumentasi (PPID) Dinas Kepemudaan dan Olahraga Provinsi Jawa Timur. Melayani permohonan informasi publik secara transparan, cepat, dan akuntabel.')">
@@ -276,7 +278,7 @@
                     <div class="relative group">
                         <button
                             class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-tosca-600 hover:bg-tosca-50 rounded-lg transition-colors flex items-center">
-                            Daftar Informasi <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor"
+                            Informasi <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M19 9l-7 7-7-7"></path>
@@ -307,7 +309,7 @@
                     <div class="relative group">
                         <button
                             class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-tosca-600 hover:bg-tosca-50 rounded-lg transition-colors flex items-center">
-                            Standar Layanan <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            Layanan <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M19 9l-7 7-7-7"></path>
                             </svg>
@@ -555,16 +557,21 @@
                             <div class="text-[11px] text-tosca-700 font-semibold">Provinsi Jawa Timur</div>
                         </div>
                     </div>
-                    <p class="text-xs text-gray-600 leading-relaxed">
-                        Jl. Kayoon No. 56, Embong Kaliasin, Kec. Genteng, Kota Surabaya, Jawa Timur 60271
-                    </p>
-                    <div class="p-3 bg-white/80 backdrop-blur-sm border border-tosca-200/80 rounded-xl text-xs text-gray-700 space-y-1 shadow-xs">
-                        <div class="font-bold text-tosca-800 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-tosca-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            Jam Layanan Informasi:
+                    <div class="text-xs text-gray-600 leading-relaxed space-y-1">
+                        <p>Jl. Kayoon No. 56, Embong Kaliasin, Kec. Genteng, Kota Surabaya, Jawa Timur 60271</p>
+                        <p class="pt-1 font-medium text-gray-700">Jam Layanan Informasi:</p>
+                        <div class="space-y-0.5 tabular-nums">
+                            <div class="flex items-baseline">
+                                <span class="w-24 shrink-0">Senin – Kamis</span>
+                                <span class="mr-1.5">:</span>
+                                <span>08.00 – 15.30 WIB</span>
+                            </div>
+                            <div class="flex items-baseline">
+                                <span class="w-24 shrink-0">Jumat</span>
+                                <span class="mr-1.5">:</span>
+                                <span>08.00 – 14.30 WIB</span>
+                            </div>
                         </div>
-                        <div class="text-[11px] text-gray-600">Senin – Kamis: 08.00 – 15.30 WIB</div>
-                        <div class="text-[11px] text-gray-600">Jumat: 08.00 – 14.30 WIB</div>
                     </div>
                 </div>
 
@@ -590,11 +597,11 @@
                         Keterbukaan Informasi
                     </h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="{{ route('informasi.dip') }}" class="text-tosca-700 font-bold hover:text-tosca-900 hover:translate-x-1 inline-block transition-all">📋 DIP Terpadu (Semua Data)</a></li>
+                        <li><a href="{{ route('informasi.dip') }}" class="text-tosca-700 font-bold hover:text-tosca-900 hover:translate-x-1 inline-block transition-all">&rarr; DIP Terpadu (Semua Data)</a></li>
                         <li><a href="{{ route('informasi.berkala') }}" class="text-gray-600 hover:text-tosca-700 hover:translate-x-1 inline-block transition-all">&rarr; Informasi Berkala</a></li>
                         <li><a href="{{ route('informasi.serta-merta') }}" class="text-gray-600 hover:text-tosca-700 hover:translate-x-1 inline-block transition-all">&rarr; Informasi Serta-Merta</a></li>
                         <li><a href="{{ route('informasi.setiap-saat') }}" class="text-gray-600 hover:text-tosca-700 hover:translate-x-1 inline-block transition-all">&rarr; Informasi Setiap Saat</a></li>
-                        <li><a href="{{ route('laporan.statistik') }}" class="text-gray-600 hover:text-tosca-700 hover:translate-x-1 inline-block transition-all">📊 Statistik Pelayanan & IKM</a></li>
+                        <li><a href="{{ route('laporan.statistik') }}" class="text-gray-600 hover:text-tosca-700 hover:translate-x-1 inline-block transition-all">&rarr; Statistik Pelayanan & IKM</a></li>
                     </ul>
                 </div>
 
@@ -605,12 +612,11 @@
                         Pengaduan & Jejaring
                     </h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="https://www.lapor.go.id/" target="_blank" rel="noopener" class="text-red-600 hover:text-red-700 font-semibold transition-colors flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> SP4N-LAPOR! Nasional &nearr;</a></li>
+                        <li><a href="https://prod.lapor.go.id/" target="_blank" rel="noopener" class="text-red-600 hover:text-red-700 font-semibold transition-colors flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> SP4N-LAPOR! Jawa Timur &nearr;</a></li>
                         <li><a href="https://komisiinformasi.jatimprov.go.id/" target="_blank" rel="noopener" class="text-gray-600 hover:text-tosca-700 transition-colors">&rarr; Komisi Informasi Jatim &nearr;</a></li>
                         <li><a href="https://ppid.jatimprov.go.id/" target="_blank" rel="noopener" class="text-gray-600 hover:text-tosca-700 transition-colors">&rarr; PPID Utama Pemprov Jatim &nearr;</a></li>
                         <li><a href="{{ route('standar.faq') }}" class="text-gray-600 hover:text-tosca-700 transition-colors">&rarr; FAQ & Kebijakan Privasi</a></li>
-                        <li><a href="{{ route('standar.kontak') }}" class="text-gray-600 hover:text-tosca-700 transition-colors">&rarr; Kontak & Peta Lokasi</a></li>
-                        <li><a href="{{ route('sitemap') }}" class="text-gray-600 hover:text-tosca-700 transition-colors">&rarr; Peta Situs (Sitemap XML)</a></li>
+                        <li><a href="{{ route('standar.kontak') }}" class="text-gray-600 hover:text-tosca-700 transition-colors">&rarr; Kontak & Peta Lokasi</a>
                     </ul>
                 </div>
             </div>
